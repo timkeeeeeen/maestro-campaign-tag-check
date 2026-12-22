@@ -1,0 +1,8 @@
+{
+  "expected": "https://example.com/demo?utm_source=linkedin&utm_medium=paid_social&utm_campaign=demo_q4_2026&utm_content=single_image_v1",
+  "observed": [
+    "https://example.com/demo?utm_source=linkedin&utm_medium=paid_social&utm_campaign=demo_q4_2026&utm_content=single_image_v1",
+    "https://example.com/us/demo?utm_source=linkedin&utm_medium=paid_social&utm_campaign=demo_q4_2026",
+    "https://example.com/us/book?utm_source=LinkedIn&utm_medium=paid_social&utm_campaign=demo_q4_2026"
+  ]
+}
