@@ -2,6 +2,8 @@
 
 Find the first redirect that drops a campaign tag. Give the checker your intended landing page URL and the addresses you observed during a test click. It compares each step to the original, so you can see where a reporting problem began even if the last page restores the tag.
 
+[Try Campaign Tag Check in your browser](https://timkeeeeeen.github.io/maestro-campaign-tag-check/). Paste test addresses one per line, or select **Try the example**. The checker runs in your tab and never requests the pasted URLs.
+
 Run it locally with Node.js 22 or newer. No dependencies or network requests.
 
 ## Try the example
@@ -44,5 +46,9 @@ The checker also recognizes `utm_content`, `utm_term`, `utm_id`, `utm_source_pla
 The checker compares tags only. It does not follow redirects, validate the destination domain, check cookies or prove that analytics recorded a session. A site may intentionally strip tags after saving them. Confirm the event in your analytics tool before changing the redirect.
 
 Keep your input files private. Use invented addresses in [GitHub Discussions](https://github.com/timkeeeeeen/maestro-campaign-tag-check/discussions). Please leave out real visitor IDs, tokens, and customer details.
+
+## Browser build
+
+Run `node build-browser.mjs` after changing the comparison logic in `check.mjs`. Run `node build-browser.mjs --check` to confirm the browser copy matches. Serve the `docs` directory over HTTP to test the interface.
 
 MIT license.

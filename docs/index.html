@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Campaign Tag Check · Maestro</title>
+<meta name="description" content="Find the redirect that dropped a UTM tag or changed a click ID. Compare observed URLs in your browser without sending them to a server.">
+<link rel="canonical" href="https://timkeeeeeen.github.io/maestro-campaign-tag-check/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><strong><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#163e32"/><path d="M7 23V9l9 10 9-10v14" fill="none" stroke="#d6fb9b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Maestro</strong>
+<a href="https://github.com/timkeeeeeen/maestro-campaign-tag-check">Source code ↗</a></header>
+<main>
+<h1>Campaign Tag Check</h1>
+<p class="intro">Find the first redirect that drops a UTM tag or changes a click ID.</p>
+<div class="panels">
+<section class="inputs" aria-label="Test URLs">
+<div class="row"><h2>Test a click</h2><button type="button" id="sample">Try the example</button></div>
+<p>In your browser’s Network panel, preserve the log and click a test ad. Copy the page requests in order. Skip images and scripts.</p>
+<label for="expected">Expected destination</label>
+<p class="hint" id="required">Include utm_source, utm_medium and utm_campaign.</p>
+<input type="text" id="expected" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="required" placeholder="https://example.com/demo?utm_source=…">
+<label for="observed">Observed URLs</label>
+<p class="hint" id="limit">One address per line, up to 100. Start with the first page that should have the tags.</p>
+<textarea id="observed" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="limit" placeholder="Paste the first URL here"></textarea>
+<p id="error" role="alert"></p>
+<div class="buttons"><button id="run" type="button">Check tags →</button><button id="clear" type="button">Clear</button></div>
+<p class="hint">URLs stay in this tab. Use test values and leave out customer data.</p>
+</section>
+<section class="results" aria-labelledby="title"><h2 id="title">Redirect report</h2><div id="report" role="status" aria-live="polite"></div>
+<div class="note"><strong>What to check next</strong><p>Compare the first flagged step with the redirect rule that sent you there. A site may strip a tag after recording it. Confirm the event in analytics before changing the rule.</p>
+<a href="https://maestrogtm.com/linkedin-ads-reporting/#set-up-and-test-destination-tracking">See the example URL and tracking setup ↗</a></div>
+</section>
+</div>
+<details><summary>Which changes does the checker flag?</summary>
+<p>Each step is compared with the expected URL. The report flags missing, changed, empty, repeated or miscapitalized tags, extra UTM fields and moves from HTTPS to HTTP. It also checks whether a missing parameter appears after the hash.</p>
+<p>It compares li_fat_id, gclid, fbclid and msclkid when supplied in the expected URL. Click IDs can appear during a click, so new IDs are allowed. The checker never visits the addresses or verifies that tracking fired.</p>
+<p>Already have a browser HAR file? <a href="https://maestrogtm.com/redirect-timing/">Measure the time spent on each redirect</a> using the local HAR reader.</p></details>
+</main>
+<footer>Found an edge case? <a href="https://github.com/timkeeeeeen/maestro-campaign-tag-check/discussions">Share a fictional example in GitHub Discussions ↗</a></footer>
+</body></html>
