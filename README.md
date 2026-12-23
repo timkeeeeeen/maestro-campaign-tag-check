@@ -6,6 +6,28 @@ Find the first redirect that drops a campaign tag. Give the checker your intende
 
 Run it locally with Node.js 22 or newer. No dependencies or network requests.
 
+## Check the current tab
+
+When you edit a campaign, it’s easy to put a source in the landing URL and then add it again in the ad platform. You can check the address in your browser without copying it.
+
+1. Review [the userscript](campaign-tags.user.js). It needs a userscript manager that supports menu commands, such as Violentmonkey.
+2. With your manager enabled, [install Campaign Tag Check](https://raw.githubusercontent.com/timkeeeeeen/maestro-campaign-tag-check/main/campaign-tags.user.js). Check the URL pattern and menu permission before confirming.
+3. Load an HTTPS landing page with at least one standard `utm_` key in the address. Open the manager’s menu and choose **Check campaign tags**. Reload after installing if the page was already open.
+
+For a dry run, try this fictional address on a test page you control.
+
+```text
+https://example.org/?utm_source=linkedin&utm_source=linkedin&utm_campaign=launch#utm_medium=paid_social
+```
+
+The source is repeated. The medium is after the hash, so it won’t reach the server in the query. Keep a single source and move the medium into the query before the hash.
+
+The script asks for a menu command on matching top-level pages. It reads the current address when you choose the command and shows a local alert. It makes no network requests, saves nothing, and reports only standard tag names and problems. Your userscript manager handles installation and updates.
+
+The check expects source, medium, and campaign. It also checks term, content, ID, source platform, creative format, and marketing tactic when present. It flags repeated keys, empty values, uppercase key names, and tags after the hash. It can’t tell whether a value matches your plan. It ignores click IDs and can’t inspect the redirect history.
+
+If a redirect removed every UTM tag before the page loaded, there’s no menu item. Use the comparison tool below with the intended URL and each observed address. On sites that change the address without a page load, a command registered on the initial page checks the current address.
+
 ## Try the example
 
 ```sh
