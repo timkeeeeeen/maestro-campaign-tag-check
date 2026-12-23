@@ -26,7 +26,9 @@ The script asks for a menu command on matching top-level pages. It reads the cur
 
 The check expects source, medium, and campaign. It also checks term, content, ID, source platform, creative format, and marketing tactic when present. It flags repeated keys, empty values, uppercase key names, and tags after the hash. It can’t tell whether a value matches your plan. It ignores click IDs and can’t inspect the redirect history.
 
-If a redirect removed every UTM tag before the page loaded, there’s no menu item. Use the comparison tool below with the intended URL and each observed address. On sites that change the address without a page load, a command registered on the initial page checks the current address.
+If a redirect stripped every UTM tag, the menu item won’t appear. To find the step that dropped the tags, compare the addresses as shown below. If you already have a sanitized HAR file, open it locally in [Redirect Timing](https://maestrogtm.com/redirect-timing/). Keep the file private. Even a sanitized log can contain customer data.
+
+Some sites change the address without loading another page. If the page started with a tag, the command checks the current address. If the first tag appeared after the page loaded, reload the tagged address once to get the menu item.
 
 ## Try the example
 
